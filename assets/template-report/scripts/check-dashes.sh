@@ -1,0 +1,1 @@
+$HOME/.agents/skills/k-tex/scripts/check-dashes.sh

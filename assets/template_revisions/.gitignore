@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.log
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.run.xml
+*.bcf
+*.blg
+*.bbl
+*.toc
+
+# Ignore all build debris except final PDF deliverables
+build/*
+!build/*.pdf
