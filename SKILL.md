@@ -27,7 +27,7 @@ allowed-tools: Bash, Read, Write, Edit
 | **`pdflatex`** | Underlying TeX compiler (called by `latexmk`) | Driven via `latexmk`; standalone only for single-pass dry runs |
 | **`pdfunite`** | Lossless PDF concatenation (`poppler-utils`) — appends external PDFs (form fields, signatures) without re-encoding | `pdfunite build/main.pdf assets/Fiche_Evaluation.pdf build/main_final.pdf && mv build/main_final.pdf build/main.pdf` |
 | **`pdfminer.six`** | Font audit (family, size, occurrences) via `k-pdf` | `uv run --with pdfminer.six python $HOME/.agents/skills/k-pdf/scripts/pdf-fonts.py build/main.pdf output.txt` |
-| **`libs/humanize`** | Centralized PROSE dash gate (single source of truth) — `libs/humanize/humanize_lib.sh` / `.js` / `.py` twins + `scripts/check-dashes.sh` + `skills/k-opencode/scripts/plugins/hooks/humanize-guard.js` (hard `tool.execute.before` gate) | Sourced by `scripts/check-dashes.sh`; JS twin used by `humanize-guard.js` at write-time |
+| **`libs/humanize`** | Centralized PROSE dash gate (single source of truth) — `libs/humanize/humanize_lib.sh` / `.js` / `.py` twins + `scripts/check-dashes.sh` + `skills/k-opencode/scripts/plugins/opencode-hooks/modules/guards/humanize.ts` (currently disabled in `guards.ts`) | Sourced by `scripts/check-dashes.sh`; JS twin used by `humanize.ts` |
 
 ---
 
@@ -156,8 +156,7 @@ project MUST wire `scripts/check-dashes.sh` as the FIRST step of `make build`
 collé, allowed — only spaced ` – ` is blocked). The file is **copied** (not
 symlinked) into `scripts/check-dashes.sh` of every new project at creation
 from the central `scripts/check-dashes.sh`. The hook
-`skills/k-opencode/scripts/plugins/hooks/humanize-guard.js` (hard,
-`tool.execute.before`) provides the write-time gate using the same
+`skills/k-opencode/scripts/plugins/opencode-hooks/modules/guards/humanize.ts` (merged, currently disabled in `guards.ts`) provides the write-time gate using the same
 `libs/humanize/humanize_lib.js` lib (same 4 patterns, code-extension
 whitelist via `isCodeFile`).
 
