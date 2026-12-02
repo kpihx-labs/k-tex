@@ -132,7 +132,7 @@ lists, grayscale `mybox` highlights — every square centimeter earns its place.
   directory (for example `revisions/`). Google Drive FUSE mounts cannot create symlinks at
   all (`ln -s` and `cp -a` of a link fail with `Input/output error`), and a template edited
   in one place must not change in twenty others. The shipped `Makefile` and
-  `scripts/check-dashes.sh` are therefore **real files** here.
+  `scripts/check-dashes.sh` is a **shim** delegating to the canonical gate.
 - **Build**: `make build` runs the dash gate then `latexmk`. The artifact is
   **`build/main.pdf`**: there is no copy to the folder root.
 - **Where the sheets live**: in
@@ -150,12 +150,11 @@ of truth, sources `libs/humanize/humanize_lib.sh`). Every KπX TeX-family
 project MUST wire `scripts/check-dashes.sh` as the FIRST step of `make build`
 (via `check:` target, before any compilation) — it scans tracked
 `*.tex` + `*.md` + `*.txt` + `*.rst` + `*.adoc` for 4 blocked patterns:
-`---`, `—` (U+2014), ` -- `, and spaced ` – ` (U+2013). Exemptions: TeX
-`%` comments (full-line `^[[:space:]]*%` in `.tex`), `^---$` HR/frontmatter
-(standalone `---` line, allowed), and interval `2024–2025` (`alnum–alnum`
-collé, allowed — only spaced ` – ` is blocked). The file is **copied** (not
-symlinked) into `scripts/check-dashes.sh` of every new project at creation
-from the central `scripts/check-dashes.sh`. The hook
+`---`, `—` (U+2014), ` -- `, and any `–` (U+2013 — no interval exemption; use ASCII `2024-2025`). Exemptions: TeX
+`%` comments (full-line `^[[:space:]]*%` in `.tex`) and `^---$` HR/frontmatter
+(standalone `---` line). The shipped `scripts/check-dashes.sh` is a **shim**
+that delegates to the central `$HOME/.agents/scripts/check-dashes.sh`; new
+projects copy that shim into their own `scripts/`. The hook
 `skills/k-opencode/scripts/plugins/opencode-hooks/modules/guards/humanize.ts` (merged, currently disabled in `guards.ts`) provides the write-time gate using the same
 `libs/humanize/humanize_lib.js` lib (same 4 patterns, code-extension
 whitelist via `isCodeFile`).

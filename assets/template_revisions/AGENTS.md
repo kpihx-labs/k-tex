@@ -154,9 +154,9 @@ verifiable.
 ## Files
 
 * `main.tex` - formatting and imports (3-column layout, lesson inputs then PC inputs).
-* `1.tex` - placeholder example; replace it with `<n>_<title>_lecon<n>.tex` files.
+* `1_titre_lecon1.tex` - placeholder example; replace it with `<n>_<title>_lecon<n>.tex` files.
 * `Makefile` - `make check` (dash gate), `make build` (check, then compile), `make push`.
-* `scripts/check-dashes.sh` - real copy of the canonical em-dash gate (see the golden rule).
+* `scripts/check-dashes.sh` - shim delegating to the canonical em-dash gate (see the golden rule).
 * `.gitignore` - build debris, except the final PDF inside `build/`.
 
 ## Build

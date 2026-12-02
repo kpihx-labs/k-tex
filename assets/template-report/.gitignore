@@ -1,7 +1,6 @@
 .venv/
 __pycache__/
 *.pyc
-*.log
 *.aux
 *.fdb_latexmk
 *.fls
