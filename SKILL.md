@@ -132,7 +132,7 @@ lists, grayscale `mybox` highlights — every square centimeter earns its place.
   directory (for example `revisions/`). Google Drive FUSE mounts cannot create symlinks at
   all (`ln -s` and `cp -a` of a link fail with `Input/output error`), and a template edited
   in one place must not change in twenty others. The shipped `Makefile` and
-  `scripts/check-dashes.sh` is a **shim** delegating to the canonical gate.
+  `scripts/check-dashes.sh` are **real self-contained copies of the canonical gate**, kept in sync with `$HOME/.agents/scripts/check-dashes.sh`.
 - **Build**: `make build` runs the dash gate then `latexmk`. The artifact is
   **`build/main.pdf`**: there is no copy to the folder root.
 - **Where the sheets live**: in
@@ -152,9 +152,9 @@ project MUST wire `scripts/check-dashes.sh` as the FIRST step of `make build`
 `*.tex` + `*.md` + `*.txt` + `*.rst` + `*.adoc` for 4 blocked patterns:
 `---`, `—` (U+2014), ` -- `, and any `–` (U+2013 — no interval exemption; use ASCII `2024-2025`). Exemptions: TeX
 `%` comments (full-line `^[[:space:]]*%` in `.tex`) and `^---$` HR/frontmatter
-(standalone `---` line). The shipped `scripts/check-dashes.sh` is a **shim**
-that delegates to the central `$HOME/.agents/scripts/check-dashes.sh`; new
-projects copy that shim into their own `scripts/`. The hook
+(standalone `---` line). The shipped `scripts/check-dashes.sh` in each template is a
+**real self-contained copy of the canonical gate**; new projects copy it into their own
+`scripts/` and keep it in sync with `$HOME/.agents/scripts/check-dashes.sh`. The hook
 `skills/k-opencode/scripts/plugins/opencode-hooks/modules/guards/humanize.ts` (merged, currently disabled in `guards.ts`) provides the write-time gate using the same
 `libs/humanize/humanize_lib.js` lib (same 4 patterns, code-extension
 whitelist via `isCodeFile`).
@@ -165,8 +165,7 @@ whitelist via `isCodeFile`).
 
 Centralized in `skills/k-tex/assets/Makefile` and `skills/k-tex/assets/.gitignore`
 (copied into every new project at creation, not symlinked).
-`template-report/` still symlinks to these; `template_revisions/` ships real copies instead
-(its target mounts cannot create symlinks, see Revision Sheets above).
+Both `template-report/` and `template_revisions/` ship **real self-contained copies** of the Makefile and gate instead of symlinks (their target mounts cannot create symlinks, see Revision Sheets above); `.gitignore` stays a copy too, and the copies are refreshed from the canonical files.
 Setup rule: at project creation, copy (never symlink) `assets/.gitignore` to `.gitignore` in the new repo root. Git cannot reliably read a symlinked `.gitignore` (proven 2026-09-17: `git status` warns `unable to access ... Too many levels of symbolic links` and silently drops its rules).
 
 **Makefile** — `check` gates `build` (calls copied central script FIRST, must pass before build), `push` is standalone:
@@ -174,7 +173,7 @@ Setup rule: at project creation, copy (never symlink) `assets/.gitignore` to `.g
 SHELL := /bin/zsh
 .PHONY: check build push
 
-check:  ## Dashes gate — copy of central scripts/check-dashes.sh (must pass before build)
+check:  ## Dashes gate — real self-contained copy of the canonical gate scripts/check-dashes.sh (must pass before build)
 	sh scripts/check-dashes.sh
 
 build: check  ## Build (runs dashes check first) → build/main.pdf

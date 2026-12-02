@@ -30,7 +30,7 @@ To start a course, **copy** this whole folder into the course directory (for exa
 2. A file edited in one place must not silently change in twenty others.
 
 For that reason the `Makefile` and `scripts/check-dashes.sh` shipped here are **real
-files**, not the symlinks used elsewhere in the `.agents` kernel.
+self-contained copies of the canonical gate**, not the symlinks used elsewhere in the `.agents` kernel; refresh them from `$HOME/.agents/scripts/check-dashes.sh` after any change.
 
 ## File naming: one file per lesson, one file per PC
 
@@ -156,7 +156,7 @@ verifiable.
 * `main.tex` - formatting and imports (3-column layout, lesson inputs then PC inputs).
 * `1_titre_lecon1.tex` - placeholder example; replace it with `<n>_<title>_lecon<n>.tex` files.
 * `Makefile` - `make check` (dash gate), `make build` (check, then compile), `make push`.
-* `scripts/check-dashes.sh` - shim delegating to the canonical em-dash gate (see the golden rule).
+* `scripts/check-dashes.sh` - real self-contained copy of the canonical em-dash gate `$HOME/.agents/scripts/check-dashes.sh` (see the golden rule); refresh from it after any change.
 * `.gitignore` - build debris, except the final PDF inside `build/`.
 
 ## Build

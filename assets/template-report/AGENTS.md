@@ -33,7 +33,7 @@ files, background image assets in `assets/bgs/`.
 - `conclusion.tex` — conclusion content (placeholder)
 - `biblio.tex` — `\printbibliography` + `\nocite{*}`
 - `biblio.bib` — BibTeX entries
-- `Makefile` — `make check` (dashes gate), `make build` (check + latexmk), `make push`
-- `scripts/check-dashes.sh` — symlink → k-tex canonical em-dash gate
+- `Makefile` — real self-contained copy of the canonical Makefile: `make check` (dashes gate), `make build` (check + latexmk), `make push`
+- `scripts/check-dashes.sh` — real self-contained copy of the canonical em-dash gate `$HOME/.agents/scripts/check-dashes.sh` (keep in sync after any change)
 - `.gitignore` — build debris except final PDF
 - `assets/bgs/` — background images (Bg.png … Bg9.webp + Enspy.png)
