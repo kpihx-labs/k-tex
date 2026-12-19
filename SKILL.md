@@ -104,7 +104,7 @@ KπX maintains two canonical reference archetypes for LaTeX documents:
 The single-file CV is the live reference for a LaTeX project with full CI/CD —
 read its `AGENTS.md` (style guide + tag/release lessons) before scaffolding:
 
-- **Local**: `$HOME/Labs/KpihX-Labs/cv`
+- **Local**: `$HOME/Labs/cv`
 - **GitHub**: `https://github.com/KpihX/cv` (default: `master`)
 - **GitLab**: `https://gitlab.com/kpihx/cv` (default: `master`)
 - **CI/CD**: GitHub Actions (build + preview commit + Release on date tag
