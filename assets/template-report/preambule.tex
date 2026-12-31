@@ -8,6 +8,7 @@
 \usepackage[autolanguage]{numprint} % This line imports the "numprint" package with the option "autolanguage" for automatic language detection in number formatting
 \usepackage{fancyvrb} % This line imports the "fancyvrb" package for customizing verbatim environments
 \usepackage{xcolor} % This line imports the "xcolor" package for custom colors
+\input{assets/tokens.tex} % k-ui / pi-ui canonical color bridge (L1 Brume default, \kuiTheme{dark} for D1 Obsidienne)
 %\usepackage{wallpaper} % This line imports the "wallpaper" package for adding background images
 \usepackage{mdframed} % This line imports the "mdframed" package for creating framed boxes
 \usepackage{wallpaper}
@@ -34,9 +35,10 @@
 \usepackage{xurl} % pour casser les URL longs
 \usepackage{hyperref} % pour rendre les URL cliquables
 \hypersetup{
-	colorlinks=true, % Sets the hyperlinks to be colored
-	linkcolor=blue, % Sets the color for internal links
-	urlcolor=red, % Sets the color for URLs
+	colorlinks=true,
+	linkcolor=kuiAccent,
+	citecolor=kuiSecondary,
+	urlcolor=kuiAccent,
 }
 
 %%% Geometry

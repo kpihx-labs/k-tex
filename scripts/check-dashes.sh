@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# check-dashes — centralized PROSE dash gate (Tier PROSE bloquant)
+# check-dashes  -  centralized PROSE dash gate (Tier PROSE bloquant)
 # Scans git-tracked prose files (*.tex, *.md, *.txt, *.rst, *.adoc), with a
 # local glob fallback when not a git repo or when the index has no prose yet.
 # Blocked patterns (via libs/humanize/humanize_lib.sh):
-#   --- (LaTeX em-dash), — U+2014, " -- " (space--space), any – U+2013,
+#   --- (LaTeX em-dash), U+2014, " -- " (space--space), any - U+2013,
 #   LaTeX A--C ranges, LaTeX ~ non-breaking space (Parts~A, scheme~).
 # Human ranges: "A - C" / "2024-2025". No interval en-dash exemption.
 # Exemptions: full-line TeX comments (^[[:space:]]*%), standalone "---" HR/frontmatter.
@@ -48,9 +48,9 @@ fi
 # --- fallback inline definitions if lib not available (project copy without .agents nearby) ---
 if ! type contains_blocked_dash >/dev/null 2>&1; then
   HUMANIZE_EM_DASH_TRIPLE="---"
-  HUMANIZE_EM_DASH_UNICODE="—"
-  HUMANIZE_EN_DASH_UNICODE="–"
-  HUMANIZE_EN_DASH_SPACED=" – "
+  HUMANIZE_EM_DASH_UNICODE=$'\u2014'
+  HUMANIZE_EN_DASH_UNICODE=$'\u2013'
+  HUMANIZE_EN_DASH_SPACED=$' \u2013 '
   HUMANIZE_DOUBLE_DASH_SPACED=" -- "
   HUMANIZE_LATEX_NBSP="~"
   _mask_allowed_triple_dashes() {
@@ -64,9 +64,9 @@ if ! type contains_blocked_dash >/dev/null 2>&1; then
     text_for_triple="$(_mask_allowed_triple_dashes "$text")"
     if [[ "$text_for_triple" == *"$HUMANIZE_EM_DASH_TRIPLE"* ]]; then printf 'EM_DASH_TRIPLE|---\n'; return 0; fi
     if printf '%s' "$text_for_triple" | grep -qE '[A-Za-z0-9]--[A-Za-z0-9]'; then printf 'LATEX_EN_DASH_RANGE|A--C\n'; return 0; fi
-    if [[ "$text" == *"$HUMANIZE_EM_DASH_UNICODE"* ]]; then printf 'EM_DASH_UNICODE|—\n'; return 0; fi
+    if [[ "$text" == *"$HUMANIZE_EM_DASH_UNICODE"* ]]; then printf 'EM_DASH_UNICODE|\u2014\n'; return 0; fi
     if [[ "$text" == *"$HUMANIZE_DOUBLE_DASH_SPACED"* ]]; then printf 'DOUBLE_DASH_SPACED| -- \n'; return 0; fi
-    if [[ "$text" == *"$HUMANIZE_EN_DASH_UNICODE"* ]]; then printf 'EN_DASH_UNICODE|–\n'; return 0; fi
+    if [[ "$text" == *"$HUMANIZE_EN_DASH_UNICODE"* ]]; then printf 'EN_DASH_UNICODE|-\n'; return 0; fi
     case "$file_path" in
       *.tex|*.TEX)
         if [[ "$text" == *"$HUMANIZE_LATEX_NBSP"* ]]; then printf 'LATEX_NBSP|~\n'; return 0; fi
@@ -116,7 +116,7 @@ if [ "$#" -gt 0 ]; then
     humanize_check_file "$f" || _args_fail=1
   done
   if [ "$_args_fail" = 1 ]; then
-    echo "check-dashes FAILED: blocked non-human dash/nbsp found above — use ASCII '-' or 'A - C', spaces not '~', connectors (, ; : . or / and / to)" >&2
+    echo "check-dashes FAILED: blocked non-human dash/nbsp found above  -  use ASCII '-' or 'A - C', spaces not '~', connectors (, ; : . or / and / to)" >&2
     exit 1
   fi
   echo "check-dashes OK: no blocked dash in $# file(s) given as arguments"
@@ -159,7 +159,7 @@ $files
 EOF
 
 if [ "$fail" = 1 ]; then
-  echo "check-dashes FAILED: blocked non-human dash/nbsp found above — use ASCII '-' or 'A - C', spaces not '~', connectors (, ; : . or / and / to)" >&2
+  echo "check-dashes FAILED: blocked non-human dash/nbsp found above  -  use ASCII '-' or 'A - C', spaces not '~', connectors (, ; : . or / and / to)" >&2
   exit 1
 else
   echo "check-dashes OK: no blocked dash in tracked prose files"

@@ -7,6 +7,8 @@
 \usepackage[french]{babel} % French language support (adjust if writing strictly in English)
 \usepackage[T1]{fontenc} % Modern font encoding
 \usepackage{lmodern} % Latin Modern fonts for better rendering
+\usepackage{xcolor}
+\input{assets/tokens.tex} % k-ui / pi-ui bridge (L1 Brume default, \kuiTheme{dark} for D1 Obsidienne)
 
 % Geometry package for absolute minimum printable margins
 \usepackage[margin=0.5cm, top=0.5cm, bottom=0.5cm, left=0.5cm, right=0.5cm]{geometry}
@@ -45,13 +47,14 @@
 \setlist[itemize]{noitemsep, topsep=0pt, partopsep=0pt, parsep=0pt, leftmargin=1em}
 \setlist[enumerate]{noitemsep, topsep=0pt, partopsep=0pt, parsep=0pt, leftmargin=1em}
 
-% --- Section Styles (Black and White for clean printing) ---
-\titleformat{\section}{\bfseries\small\uppercase}{}{0em}{}
-\titleformat{\subsection}{\bfseries\footnotesize}{}{0em}{}
+% --- Section Styles (k-ui L1 Brume / D1 Obsidienne, litote reference exception) ---
+\titleformat{\section}{\color{kuiAccent}\bfseries\small\uppercase}{}{0em}{}
+\titleformat{\subsection}{\color{kuiSecondary}\bfseries\footnotesize}{}{0em}{}
 \titleformat{\subsubsection}{\bfseries\scriptsize}{}{0em}{}
 
 % Hyperlinks support
 \usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=kuiAccent, urlcolor=kuiAccent}
 
 % Command needed by pandoc when converting markdown lists
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
@@ -64,20 +67,21 @@
 \titlespacing{\subsubsection}{0pt}{1pt}{0pt}
 
 % --- Custom Environments ---
-% 'mybox' environment for highlighting concepts (Grayscale optimized for printing)
+% 'mybox' environment for highlighting concepts (k-ui surface + accent rule)
 \newenvironment{mybox}[1]{%
     \begin{tcolorbox}[
-        colback=white, % White background
-        colframe=black, % Black frame
-        title=\textbf{#1}, % Bold title
-        fonttitle=\bfseries\scriptsize, % Title font size
-        boxrule=0.6pt, % Thin border
-        arc=0pt, % Sharp corners (no rounded edges)
-        left=1pt, right=1pt, top=1pt, bottom=1pt, % Minimal internal padding
+        colback=kuiSurface,
+        colframe=kuiAccent,
+        coltitle=kuiText,
+        title=\textbf{#1},
+        fonttitle=\bfseries\scriptsize,
+        boxrule=0.6pt,
+        arc=0pt,
+        left=1pt, right=1pt, top=1pt, bottom=1pt,
         sharp corners,
-        after skip=2pt % Minimal space after the box
+        after skip=2pt
     ]
-    \scriptsize % Smaller font size inside the box to pack more information
+    \scriptsize
 }{%
     \end{tcolorbox}
 }

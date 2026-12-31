@@ -153,6 +153,7 @@ verifiable.
 
 ## Files
 
+* `assets/tokens.tex` - copy from `k-tex/assets/tokens.tex` (k-ui bridge; L1 Brume default)
 * `main.tex` - formatting and imports (3-column layout, lesson inputs then PC inputs).
 * `1_titre_lecon1.tex` - placeholder example; replace it with `<n>_<title>_lecon<n>.tex` files.
 * `Makefile` - `make check` (dash gate), `make build` (check, then compile), `make push`.

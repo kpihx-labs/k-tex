@@ -1,0 +1,63 @@
+% ============================================================================
+% pi-ui - Canonical LaTeX Color & Typography Bridge (k-tex)
+% Generated from pi-ui/tokens/tokens.css (single source of truth):
+%   D1 Obsidienne = [data-theme="dark"]
+%   L1 Brume      = [data-theme="light"] (default for reports and slides)
+% Requires \usepackage{xcolor}. Usage:
+%   \input{tokens.tex}
+%   \kuiTheme{light}   % or \kuiTheme{dark}
+%   \color{kuiAccent} / \color{kuiText} / \definecolor{myrule}{HTML}{...}
+% Active aliases: kuiBg, kuiSurface, kuiText, kuiSecondary, kuiMuted,
+%                 kuiAccent, kuiPi.
+% Cross-domain: k-presentation/scripts/tokens_pptx.py parses the same CSS.
+% ============================================================================
+
+% Dark Theme - D1 Obsidienne (pure neutral monochrome, ZERO blue)
+\definecolor{kuiDarkBg}{HTML}{040405}
+\definecolor{kuiDarkStopsOne}{HTML}{030304}
+\definecolor{kuiDarkStopsTwo}{HTML}{060607}
+\definecolor{kuiDarkStopsThree}{HTML}{0A0A0C}
+\definecolor{kuiDarkStopsFour}{HTML}{0E0E11}
+\definecolor{kuiDarkSurface}{HTML}{0E0E10}
+\definecolor{kuiDarkRaised}{HTML}{16161A}
+\definecolor{kuiDarkText}{HTML}{FFFFFF}
+\definecolor{kuiDarkSecondary}{HTML}{DCDCE4}
+\definecolor{kuiDarkMuted}{HTML}{A6A6B0}
+\definecolor{kuiDarkAccent}{HTML}{D4A15E}
+\definecolor{kuiDarkPi}{HTML}{E0E0E4}
+
+% Light Theme - L1 Brume (atmospheric mist, NEVER flat #FFFFFF ground)
+\definecolor{kuiLightBg}{HTML}{F4F9FC}
+\definecolor{kuiLightMist}{HTML}{E2EFF7}
+\definecolor{kuiLightHorizon}{HTML}{CDE1EE}
+\definecolor{kuiLightDeep}{HTML}{BCD6E7}
+\definecolor{kuiLightSurface}{HTML}{F8FCFF}
+\definecolor{kuiLightText}{HTML}{050C12}
+\definecolor{kuiLightSecondary}{HTML}{152A3A}
+\definecolor{kuiLightMuted}{HTML}{355064}
+\definecolor{kuiLightAccent}{HTML}{1D6F96}
+\definecolor{kuiLightPi}{HTML}{428AB0}
+
+% Active theme switch (default: L1 Brume)
+\newcommand{\kuiDarkToken}{dark}
+\newcommand{\kuiTheme}[1]{%
+  \def\kuiActiveMode{#1}%
+  \ifx\kuiActiveMode\kuiDarkToken
+    \colorlet{kuiBg}{kuiDarkStopsOne}
+    \colorlet{kuiSurface}{kuiDarkSurface}
+    \colorlet{kuiText}{kuiDarkText}
+    \colorlet{kuiSecondary}{kuiDarkSecondary}
+    \colorlet{kuiMuted}{kuiDarkMuted}
+    \colorlet{kuiAccent}{kuiDarkAccent}
+    \colorlet{kuiPi}{kuiDarkPi}
+  \else
+    \colorlet{kuiBg}{kuiLightBg}
+    \colorlet{kuiSurface}{kuiLightSurface}
+    \colorlet{kuiText}{kuiLightText}
+    \colorlet{kuiSecondary}{kuiLightSecondary}
+    \colorlet{kuiMuted}{kuiLightMuted}
+    \colorlet{kuiAccent}{kuiLightAccent}
+    \colorlet{kuiPi}{kuiLightPi}
+  \fi
+}
+\kuiTheme{light}
